@@ -1,0 +1,33 @@
+<ion-app>
+  <!-- ion-split-pane: desde el breakpoint "md" (>=768px, tablet/escritorio) el menú queda fijo a la izquierda -->
+  <ion-split-pane contentId="main-content" when="md">
+    <ion-menu contentId="main-content" type="overlay">
+      <ion-header class="ion-no-border">
+        <!-- Encabezado del menú: logo + nombre de la app -->
+        <div class="menu-header">
+          <div class="menu-logo">
+            <ion-icon name="musical-note" aria-hidden="true"></ion-icon>
+          </div>
+          <div class="menu-brand">
+            <h2>Sonora</h2>
+            <p>Música · Equipo 2</p>
+          </div>
+        </div>
+      </ion-header>
+      <ion-content>
+        <ion-list lines="none" class="menu-list">
+          <ion-list-header>Navegación</ion-list-header>
+          @for (p of paginas; track p.url) {
+            <ion-menu-toggle autoHide="false">
+              <ion-item [routerLink]="p.url" routerDirection="root" routerLinkActive="selected" detail="false" button>
+                <ion-icon slot="start" [name]="p.icono"></ion-icon>
+                <ion-label>{{ p.titulo }}</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+          }
+        </ion-list>
+      </ion-content>
+    </ion-menu>
+    <ion-router-outlet id="main-content"></ion-router-outlet>
+  </ion-split-pane>
+</ion-app>

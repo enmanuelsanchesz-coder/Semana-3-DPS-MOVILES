@@ -1,0 +1,679 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import '@ionic/angular/css/core.css';
+
+/* Basic CSS for apps built with Ionic */
+@import '@ionic/angular/css/normalize.css';
+@import '@ionic/angular/css/structure.css';
+@import '@ionic/angular/css/typography.css';
+@import '@ionic/angular/css/display.css';
+
+/* Optional CSS utils that can be commented out */
+@import '@ionic/angular/css/padding.css';
+@import '@ionic/angular/css/float-elements.css';
+@import '@ionic/angular/css/text-alignment.css';
+@import '@ionic/angular/css/text-transformation.css';
+@import '@ionic/angular/css/flex-utils.css';
+
+/* Tema oscuro siempre (típico de las apps de música) */
+@import '@ionic/angular/css/palettes/dark.always.css';
+
+/* ============================================================================
+ * TEMA Sonora — app de música: fondo oscuro, negro con acento verde,
+ * tarjetas redondeadas con sombra suave y fuente Poppins.
+ * (la fuente se carga desde Google Fonts en index.html)
+ * ========================================================================== */
+
+:root {
+  --ion-font-family: 'Poppins', -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Paleta */
+  --app-c1: #22c55e; /* verde */
+  --app-c2: #10b981; /* verde esmeralda */
+  --app-accent: #4ade80;
+  --app-gradient: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+  --app-gradient-soft: linear-gradient(135deg, rgba(34, 197, 94, 0.16) 0%, rgba(16, 185, 129, 0.06) 100%);
+  --app-like: #4ade80;
+
+  /* Superficies oscuras */
+  --app-bg: #0a0a0a;
+  --app-surface: #161616;
+  --app-surface-2: #242424;
+  --app-text: #f5f5f5;
+  --app-text-muted: #a3a3a3;
+  --app-border: rgba(255, 255, 255, 0.08);
+  --app-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.8);
+  --app-shadow-sm: 0 4px 14px -6px rgba(0, 0, 0, 0.7);
+  --app-radius: 18px;
+
+  /* Colores Ionic */
+  --ion-background-color: #0a0a0a;
+  --ion-background-color-rgb: 10, 10, 10;
+  --ion-text-color: #f5f5f5;
+  --ion-text-color-rgb: 245, 245, 245;
+
+  --ion-color-primary: #22c55e;
+  --ion-color-primary-rgb: 34, 197, 94;
+  --ion-color-primary-contrast: #0a0a0a;
+  --ion-color-primary-contrast-rgb: 10, 10, 10;
+  --ion-color-primary-shade: #1ead53;
+  --ion-color-primary-tint: #38cb6e;
+
+  --ion-color-danger: #f43f5e;
+  --ion-color-danger-rgb: 244, 63, 94;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #d73753;
+  --ion-color-danger-tint: #f5526e;
+}
+
+body {
+  font-family: var(--ion-font-family);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Barra superior ---------- */
+ion-header ion-toolbar {
+  --background: var(--app-bg);
+  --color: var(--app-text);
+  --border-width: 0;
+  --min-height: 58px;
+}
+
+ion-header ion-toolbar ion-menu-button {
+  --color: var(--app-text);
+}
+
+ion-title {
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: -0.2px;
+}
+
+/* Buscador */
+.toolbar-busqueda {
+  --min-height: 0;
+  --padding-bottom: 6px;
+
+  ion-searchbar {
+    --background: var(--app-surface-2);
+    --color: var(--app-text);
+    --icon-color: var(--app-text-muted);
+    --placeholder-color: var(--app-text-muted);
+    --border-radius: 14px;
+    --box-shadow: none;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}
+
+/* ---------- Fondo de las pantallas ---------- */
+ion-router-outlet ion-content {
+  --background: radial-gradient(120% 60% at 50% 0%, #10301e 0%, var(--app-bg) 60%);
+}
+
+ion-refresher ion-refresher-content {
+  --color: var(--app-accent);
+}
+
+.seccion {
+  margin: 20px 20px 6px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--app-text);
+}
+
+/* ---------- Géneros (chips) ---------- */
+.categorias {
+  display: flex;
+  gap: 4px;
+  padding: 12px 12px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  ion-chip {
+    flex-shrink: 0;
+    --background: var(--app-surface-2);
+    --color: var(--app-text);
+    font-weight: 500;
+
+    &.activa {
+      --background: var(--app-gradient);
+      --color: #ffffff;
+      background: var(--app-gradient);
+    }
+  }
+}
+
+/* ---------- Tarjetas ---------- */
+ion-card {
+  --background: var(--app-surface);
+  --color: var(--app-text);
+  margin: 14px 16px;
+  border-radius: var(--app-radius);
+  box-shadow: var(--app-shadow);
+  overflow: hidden;
+}
+
+ion-card-title {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--app-text);
+}
+
+ion-card-subtitle {
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.78rem;
+  color: var(--app-text-muted);
+}
+
+ion-card-content {
+  color: var(--app-text-muted);
+  font-size: 0.88rem;
+}
+
+/* Banner del festival */
+ion-card.banner {
+  --background: var(--app-gradient);
+  cursor: pointer;
+
+  ion-card-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: #ffffff;
+  }
+
+  h2 {
+    margin: 6px 0 2px;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.85rem;
+    opacity: 0.9;
+  }
+
+  ion-icon {
+    flex-shrink: 0;
+    font-size: 64px;
+    color: rgba(255, 255, 255, 0.85);
+  }
+}
+
+.banner-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.25);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+/* Cuadrícula de álbumes */
+.grid-albumes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+  padding: 4px 16px 96px;
+
+  .vacio {
+    grid-column: 1 / -1;
+  }
+}
+
+ion-card.album {
+  margin: 0;
+  cursor: pointer;
+  background: var(--app-surface);
+
+  ion-card-header {
+    padding: 10px 12px 14px;
+  }
+
+  ion-card-title {
+    font-size: 0.95rem;
+    line-height: 1.25;
+  }
+}
+
+.album-portada {
+  position: relative;
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+}
+
+.album-play {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--app-gradient);
+  color: #ffffff;
+  font-size: 20px;
+  box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.7);
+}
+
+/* Cabecera de la playlist */
+ion-card.playlist-cabecera {
+  --background: var(--app-gradient-soft);
+  box-shadow: none;
+  border: 1px solid var(--app-border);
+
+  ion-card-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  h2 {
+    margin: 2px 0;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--app-text);
+  }
+
+  p {
+    margin: 0;
+    color: var(--app-text-muted);
+  }
+}
+
+.playlist-tipo {
+  font-size: 0.72rem !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.collage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: var(--app-shadow-sm);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/* Tarjeta de ayuda/pista */
+.tip-card {
+  --background: var(--app-surface);
+  box-shadow: none;
+  border: 1px solid var(--app-border);
+
+  ion-card-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.85rem;
+    color: var(--app-text-muted);
+  }
+
+  strong {
+    color: var(--app-text);
+  }
+
+  ion-icon {
+    flex-shrink: 0;
+    font-size: 26px;
+    color: var(--app-accent);
+  }
+}
+
+/* ---------- Cartel con zoom ---------- */
+.zoom-box {
+  position: relative;
+  overflow: hidden;
+  margin: 0 16px;
+  border-radius: 14px;
+
+  img {
+    display: block;
+    width: 100%;
+  }
+}
+
+.zoom-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--app-gradient);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+ion-icon.dato-icono {
+  color: var(--app-accent);
+  font-size: 22px;
+}
+
+/* ---------- Lista (canciones e información) ---------- */
+ion-list.lista-estilizada {
+  background: transparent;
+  padding: 4px 0 96px; /* espacio para el FAB */
+
+  ion-item-sliding,
+  > ion-item {
+    display: block;
+    width: auto; /* ion-item-sliding trae width:100%, que con el margen desborda */
+    margin: 8px 16px;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  ion-item {
+    --background: var(--app-surface);
+    --background-hover: var(--app-surface-2);
+    --color: var(--app-text);
+    --padding-start: 12px;
+    --inner-padding-end: 12px;
+    --min-height: 70px;
+
+    &.sonando {
+      --background: var(--app-surface-2);
+
+      h2 {
+        color: var(--app-accent);
+      }
+    }
+  }
+
+  ion-thumbnail {
+    --size: 50px;
+    --border-radius: 8px;
+  }
+
+  ion-label h2 {
+    font-weight: 600;
+    font-size: 0.98rem;
+  }
+
+  ion-label p {
+    color: var(--app-text-muted);
+    font-size: 0.8rem;
+  }
+
+  ion-item-option {
+    font-weight: 600;
+    text-transform: none;
+    font-size: 0.75rem;
+  }
+}
+
+.numero {
+  width: 22px;
+  margin-inline-end: 10px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--app-text-muted);
+
+  ion-icon {
+    color: var(--app-accent);
+    font-size: 18px;
+  }
+}
+
+.duracion {
+  font-size: 0.8rem;
+  color: var(--app-text-muted);
+}
+
+ion-icon.favorito {
+  color: var(--app-like);
+  font-size: 18px;
+  margin-inline-end: 8px;
+}
+
+.vacio {
+  text-align: center;
+  padding: 40px 24px;
+  color: var(--app-text-muted);
+
+  ion-icon {
+    font-size: 56px;
+    margin-bottom: 8px;
+    color: var(--app-accent);
+    opacity: 0.8;
+  }
+}
+
+/* ---------- Botón flotante (FAB) ---------- */
+ion-fab-button {
+  --background: var(--app-gradient);
+  --background-activated: var(--app-c2);
+  --background-hover: var(--app-c2);
+  --color: #ffffff;
+  --box-shadow: 0 10px 24px -6px rgba(34, 197, 94, 0.45);
+}
+
+/* Aviso (toast) */
+ion-toast.toast-app {
+  --background: var(--app-surface-2);
+  --color: var(--app-text);
+  --border-radius: 14px;
+}
+
+/* ---------- Mini reproductor (pie de las 3 pantallas) ---------- */
+ion-footer {
+  background: var(--app-bg);
+}
+
+.mini {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 8px calc(8px + var(--ion-safe-area-bottom, 0px));
+  padding: 10px 10px 12px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #1c1c1c 0%, #10301e 100%);
+  box-shadow: var(--app-shadow);
+  overflow: hidden;
+
+  img,
+  .mini-icono {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  .mini-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--app-surface-2);
+    color: var(--app-accent);
+    font-size: 22px;
+  }
+}
+
+.mini-texto {
+  flex: 1;
+  min-width: 0;
+
+  strong,
+  span {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  strong {
+    font-size: 0.9rem;
+    color: var(--app-text);
+  }
+
+  span {
+    font-size: 0.75rem;
+    color: var(--app-text-muted);
+  }
+}
+
+.mini-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--app-text);
+  font-size: 22px;
+  cursor: pointer;
+
+  &.play {
+    background: #ffffff;
+    color: #0a0a0a;
+  }
+
+  ion-icon.activo {
+    color: var(--app-like);
+  }
+}
+
+.mini-barra {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.12);
+
+  span {
+    display: block;
+    height: 100%;
+    background: var(--app-gradient);
+    transition: width 0.9s linear;
+  }
+}
+
+/* ---------- Menú lateral ---------- */
+ion-split-pane {
+  --side-width: 280px;
+  --side-max-width: 280px;
+  --border: 1px solid var(--app-border);
+}
+
+ion-menu {
+  --background: #0f0f0f;
+
+  ion-content {
+    --background: #0f0f0f;
+  }
+}
+
+.menu-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: calc(28px + var(--ion-safe-area-top, 0px)) 20px 24px;
+  background: var(--app-gradient);
+  color: #ffffff;
+
+  h2 {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 800;
+  }
+
+  p {
+    margin: 2px 0 0;
+    font-size: 0.78rem;
+    opacity: 0.9;
+  }
+}
+
+.menu-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #0f0f0f;
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.5);
+
+  ion-icon {
+    font-size: 28px;
+    color: var(--app-c1);
+  }
+}
+
+ion-list.menu-list {
+  background: transparent;
+  padding: 12px 10px;
+
+  ion-list-header {
+    padding-left: 12px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--app-text-muted);
+  }
+
+  ion-item {
+    --background: transparent;
+    --color: var(--app-text);
+    --border-radius: 14px;
+    --padding-start: 14px;
+    --min-height: 50px;
+    margin-bottom: 4px;
+    font-weight: 500;
+
+    ion-icon {
+      color: var(--app-text-muted);
+      margin-inline-end: 16px;
+    }
+  }
+
+  ion-item.selected {
+    --background: var(--app-surface-2);
+    --color: #ffffff;
+    font-weight: 600;
+
+    ion-icon {
+      color: var(--app-c2);
+    }
+  }
+}

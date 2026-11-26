@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" font-family="Poppins, sans-serif">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0ea5e9"/><stop offset="1" stop-color="#14b8a6"/></linearGradient>
+  </defs>
+  <rect width="300" height="300" fill="url(#g)"/>
+  <path d="M0 170 C50 150 100 190 150 170 S250 150 300 170 V300 H0Z" fill="#fff" opacity="0.08"/><path d="M0 192 C50 172 100 212 150 192 S250 172 300 192 V300 H0Z" fill="#fff" opacity="0.13"/><path d="M0 214 C50 194 100 234 150 214 S250 194 300 214 V300 H0Z" fill="#fff" opacity="0.18"/><path d="M0 236 C50 216 100 256 150 236 S250 216 300 236 V300 H0Z" fill="#fff" opacity="0.23000000000000004"/><path d="M0 258 C50 238 100 278 150 258 S250 238 300 258 V300 H0Z" fill="#fff" opacity="0.28"/><circle cx="90" cy="90" r="40" fill="#fde68a" opacity=".9"/>
+  <text x="18" y="282" font-size="15" font-weight="800" fill="#fff" letter-spacing="1.5">MAREA ALTA</text>
+</svg>

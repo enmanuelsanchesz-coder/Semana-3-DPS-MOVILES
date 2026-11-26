@@ -1,0 +1,61 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+    <ion-title>Festival Sonora</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  <ion-card>
+    <ion-card-header>
+      <ion-card-subtitle>12 al 14 de diciembre · Parque Central</ion-card-subtitle>
+      <ion-card-title>Cartel oficial</ion-card-title>
+    </ion-card-header>
+    <div class="zoom-box">
+      <!-- Gesto 3: pinch/zoom -->
+      <img
+        appPinchZoom
+        (zoomChange)="zoom = $event"
+        src="assets/musica/cartel-festival.svg"
+        alt="Cartel del Festival Sonora"
+      />
+      @if (zoom > 1) {
+      <span class="zoom-badge">Zoom {{ zoom }}x</span>
+      }
+    </div>
+    <ion-card-content>
+      Pellizca el cartel para leer todos los artistas y la letra pequeña. ¡Hay un código secreto escondido abajo a la
+      derecha!
+    </ion-card-content>
+  </ion-card>
+
+  @if (ayuda) {
+  <ion-card class="tip-card">
+    <ion-card-content>
+      <ion-icon name="information-circle"></ion-icon>
+      <span>El zoom va de 1x a 5x. Con zoom puedes arrastrar el cartel; con doble toque vuelve a su tamaño.</span>
+    </ion-card-content>
+  </ion-card>
+  }
+
+  <h2 class="seccion">Información</h2>
+  <ion-list class="lista-estilizada" lines="none">
+    @for (d of datos; track d.titulo) {
+    <ion-item>
+      <ion-icon slot="start" [name]="d.icono" class="dato-icono"></ion-icon>
+      <ion-label>
+        <p>{{ d.titulo }}</p>
+        <h2>{{ d.valor }}</h2>
+      </ion-label>
+    </ion-item>
+    }
+  </ion-list>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button (click)="ayuda = !ayuda" aria-label="Ayuda">
+      <ion-icon [name]="ayuda ? 'close' : 'information-circle'"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
+<ion-footer class="ion-no-border">
+  <app-mini-reproductor></app-mini-reproductor>
+</ion-footer>

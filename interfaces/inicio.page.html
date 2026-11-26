@@ -1,0 +1,74 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+    <ion-title>{{ saludo }}</ion-title>
+  </ion-toolbar>
+  <ion-toolbar class="toolbar-busqueda">
+    <ion-searchbar
+      placeholder="Artistas, álbumes o canciones"
+      [debounce]="150"
+      (ionInput)="busqueda.set($any($event).detail.value ?? '')"
+    ></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  <!-- Gesto 2: pull-to-refresh -->
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
+    <ion-refresher-content
+      pullingText="Desliza para ver lanzamientos"
+      refreshingSpinner="crescent"
+      refreshingText="Buscando música nueva..."
+    ></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Géneros -->
+  <div class="categorias">
+    @for (g of generos; track g) {
+    <ion-chip [class.activa]="genero() === g" (click)="genero.set(g)">{{ g }}</ion-chip>
+    }
+  </div>
+
+  <!-- Banner del festival -->
+  <ion-card class="banner" routerLink="/galeria">
+    <ion-card-content>
+      <div>
+        <span class="banner-tag">12 al 14 de diciembre</span>
+        <h2>Festival Sonora</h2>
+        <p>Mira el cartel completo →</p>
+      </div>
+      <ion-icon name="musical-notes" aria-hidden="true"></ion-icon>
+    </ion-card-content>
+  </ion-card>
+
+  <h2 class="seccion">Álbumes para ti</h2>
+
+  <div class="grid-albumes">
+    @for (a of filtrados(); track a.id) {
+    <ion-card class="album" (click)="reproducir(a)">
+      <div class="album-portada">
+        <img [src]="a.portada" [alt]="'Portada de ' + a.titulo" />
+        <span class="album-play" aria-hidden="true"><ion-icon name="play"></ion-icon></span>
+      </div>
+      <ion-card-header>
+        <ion-card-title>{{ a.titulo }}</ion-card-title>
+        <ion-card-subtitle>{{ a.artista }} · {{ a.genero }}</ion-card-subtitle>
+      </ion-card-header>
+    </ion-card>
+    } @empty {
+    <div class="vacio">
+      <ion-icon name="search-outline" aria-hidden="true"></ion-icon>
+      <p>No encontramos música con esa búsqueda.</p>
+    </div>
+    }
+  </div>
+
+  <!-- Botón flotante: reproducción aleatoria -->
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button (click)="data.aleatorio()" aria-label="Reproducción aleatoria">
+      <ion-icon name="shuffle"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
+<ion-footer class="ion-no-border">
+  <app-mini-reproductor></app-mini-reproductor>
+</ion-footer>

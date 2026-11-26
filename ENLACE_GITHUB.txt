@@ -1,0 +1,3 @@
+Repositorio del proyecto (AP3 - Sonora, app de música con Ionic + Angular, Equipo 2):
+
+https://github.com/enmanuelsanchesz-coder/Semana-3-DPS-MOVILES

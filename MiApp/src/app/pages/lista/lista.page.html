@@ -1,0 +1,94 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+    <ion-title>Tu playlist</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  <!-- Gesto 2: pull-to-refresh -->
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
+    <ion-refresher-content
+      pullingText="Desliza para recibir una recomendación"
+      refreshingSpinner="crescent"
+      refreshingText="Buscando una canción para ti..."
+    ></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Cabecera de la playlist -->
+  <ion-card class="playlist-cabecera">
+    <ion-card-content>
+      <div class="collage">
+        @for (i of data.items().slice(0, 4); track i.id) {
+        <img [src]="i.portada" alt="" />
+        }
+      </div>
+      <div>
+        <p class="playlist-tipo">Playlist</p>
+        <h2>Mis favoritas</h2>
+        <p>{{ data.items().length }} canciones · {{ data.minutosTotales() }} min</p>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card class="tip-card">
+    <ion-card-content>
+      <ion-icon name="hand-left-outline"></ion-icon>
+      <span>
+        Toca una canción para escucharla. Deslízala a la izquierda para <strong>quitarla</strong>, o mantenla presionada
+        para ver más opciones.
+      </span>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-list class="lista-estilizada" lines="none">
+    @for (i of data.items(); track i.id; let n = $index) {
+    <!-- Gesto 1: swipe para eliminar -->
+    <ion-item-sliding #sl>
+      <!-- Gesto 4: long-press -> menú contextual -->
+      <ion-item
+        button
+        detail="false"
+        [class.sonando]="data.actual()?.id === i.id"
+        (click)="data.reproducir(i)"
+        (appLongPress)="menuContextual(i)"
+      >
+        <span slot="start" class="numero">
+          @if (data.actual()?.id === i.id && data.sonando()) {
+          <ion-icon name="volume-high"></ion-icon>
+          } @else { {{ n + 1 }} }
+        </span>
+        <ion-thumbnail slot="start"><img [src]="i.portada" [alt]="'Portada de ' + i.titulo" /></ion-thumbnail>
+        <ion-label>
+          <h2>{{ i.titulo }}</h2>
+          <p>{{ i.artista }}</p>
+        </ion-label>
+        @if (i.favorito) {
+        <ion-icon slot="end" name="heart" class="favorito" aria-label="Me gusta"></ion-icon>
+        }
+        <span slot="end" class="duracion">{{ tiempo(i.duracion) }}</span>
+      </ion-item>
+      <ion-item-options side="end">
+        <ion-item-option color="danger" (click)="eliminar(i, sl)">
+          <ion-icon slot="top" name="trash"></ion-icon>
+          Quitar
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+    } @empty {
+    <div class="vacio">
+      <ion-icon name="musical-notes-outline" aria-hidden="true"></ion-icon>
+      <p>Tu playlist está vacía. Desliza hacia abajo para recibir una recomendación.</p>
+    </div>
+    }
+  </ion-list>
+
+  <!-- Botón flotante: reproducir / pausar la playlist -->
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button (click)="data.alternar()" [attr.aria-label]="data.sonando() ? 'Pausar' : 'Reproducir'">
+      <ion-icon [name]="data.sonando() ? 'pause' : 'play'"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
+<ion-footer class="ion-no-border">
+  <app-mini-reproductor></app-mini-reproductor>
+</ion-footer>

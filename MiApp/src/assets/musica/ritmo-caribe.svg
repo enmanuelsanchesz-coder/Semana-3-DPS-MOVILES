@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" font-family="Poppins, sans-serif">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ec4899"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+  </defs>
+  <rect width="300" height="300" fill="url(#g)"/>
+  <circle cx="150" cy="140" r="70" fill="#fde047" opacity=".85"/><path d="M110 300 C115 230 120 190 130 150" stroke="#3f1d0b" stroke-width="8" fill="none"/><path d="M130 150 C100 130 80 140 66 160 M130 150 C150 120 175 120 192 132 M130 150 C120 120 100 108 84 112 M130 150 C160 140 180 156 186 176" stroke="#14532d" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <text x="18" y="282" font-size="15" font-weight="800" fill="#fff" letter-spacing="1.5">RITMO CARIBE</text>
+</svg>
